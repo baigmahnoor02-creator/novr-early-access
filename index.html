@@ -310,7 +310,7 @@ if(!window.novrNeedsConsent||window.novrConsent==='yes'){window.novrLoadPixel();
   <form class="eform" data-ck><input type="email" placeholder="you@email.com" aria-label="Email" required><button class="btn" type="submit">Join the list</button></form>
   <div class="emsg" data-msg></div>
   <p class="date" style="margin-top:16px;color:var(--dim);font-size:12px;letter-spacing:.02em">No spam. We’ll email you when there’s something to show. We never sell your email, and you can unsubscribe anytime. See our <a href="#privacy" data-legal="privacy">Privacy&nbsp;Policy</a>.</p>
-  <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--line)">
+  <div id="join-club" style="margin-top:40px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:130px">
    <div class="eyebrow">The NOVR CORE Club</div>
    <p class="lead">A dollar, your email, and a way to send us suggestions as we build. Members get the development updates and can send us suggestions for the device. It is not a preorder and it does not reserve anything.</p>
    <p style="margin-top:20px"><a class="btn" href="https://buy.stripe.com/dRm4gygy90M75Zva0p5wI00" rel="noopener">Join the Club for $1</a></p>
@@ -629,4 +629,12 @@ document.getElementById('ck-yes').onclick=function(){save('yes');hide();window.n
 document.getElementById('ck-no').onclick=function(){var had=!!window.fbq;save('no');hide();if(had){location.reload();}};
 var o=document.getElementById('ck-open');if(o){o.onclick=function(e){e.preventDefault();show();};}
 })();</script>
+<script>
+// Pass the visit's utm_source (e.g. from a video QR) to the Stripe Club links as client_reference_id,
+// so each Club payment shows where it came from in the Stripe Dashboard.
+(function(){try{var v=new URLSearchParams(location.search).get('utm_source');if(!v)return;v=v.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100);if(!v)return;
+document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('client_reference_id',v);a.href=u.toString();});}catch(e){}})();
+// Video QR codes open #join-club: land on the Club once the page has finished laying out.
+addEventListener('load',function(){if(location.hash==='#join-club'){var c=document.getElementById('join-club');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});},150);}});
+</script>
 </body></html>
