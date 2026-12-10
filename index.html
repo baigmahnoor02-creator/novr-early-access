@@ -162,6 +162,24 @@ body.lgl-lock{overflow:hidden}
 .ck button{font:inherit;cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid rgba(212,175,55,.6);background:transparent;color:#e9e4d8}
 .ck button.ck-yes{background:#d4af37;color:#14120e;border-color:#d4af37;font-weight:600}
 body.ck-open .sticky-cta{visibility:hidden}
+/* Meet Tryme section */
+.tm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.tm-l{text-align:left}#tryme .lead.tm-l{margin-left:0}
+.tm-steps{list-style:none;margin:24px 0 0;display:flex;flex-direction:column;gap:9px}
+.tm-steps li{display:flex;gap:14px;align-items:baseline;font-size:15px}
+.tm-steps b{font-family:'Playfair Display',serif;font-weight:600;color:var(--g1);min-width:22px}
+.tm-chip{display:inline-block;margin-top:20px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--g1);border:1px solid var(--border);border-radius:999px;padding:5px 12px}
+.tm-cta{margin-top:26px}
+.tm-stage{justify-self:center;width:min(100%,380px)}
+.tm-frame{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:720/1258;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(212,175,87,.12)}
+.tm-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tm-snd{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:10px 18px;font:600 13px/1 'Montserrat',sans-serif;letter-spacing:.03em;color:#1a1408;background:linear-gradient(100deg,var(--g1),var(--g2) 55%,var(--g3));border:none;border-radius:999px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5);transition:opacity .3s;white-space:nowrap}
+.tm-snd svg{width:16px;height:16px}.tm-snd.off{opacity:0;pointer-events:none}
+.tm-ctrl{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(244,223,151,.35);background:rgba(10,10,11,.55);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tm-ctrl svg{width:16px;height:16px}
+.tm-snd:focus-visible,.tm-ctrl:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+.tm-cap{font-size:11.5px;color:var(--dim);text-align:center;margin-top:12px;letter-spacing:.02em}
+@media(max-width:820px){.tm-grid{grid-template-columns:1fr;gap:30px}.tm-copy{text-align:center}.tm-l{text-align:center}#tryme .lead.tm-l{margin-left:auto}.tm-steps{align-items:center}.tm-stage{order:-1;width:min(86vw,360px)}}
 </style><!-- Meta Pixel (loads only with consent where required) -->
 <script>
 window.novrLoadPixel=function(){if(window.fbq)return;
@@ -203,6 +221,44 @@ if(!window.novrNeedsConsent||window.novrConsent==='yes'){window.novrLoadPixel();
   <div class="date">In development &middot; Join the list for launch updates</div>
   <div class="scrollcue">SCROLL</div>
 </header>
+<section id="tryme" style="background:var(--bg2);scroll-margin-top:70px"><div class="wrap">
+ <div class="tm-grid">
+  <div class="tm-copy reveal">
+   <div class="eyebrow tm-l">Meet Tryme</div>
+   <h2 class="tm-l">Ask, and you <span class="gold">will receive.</span></h2>
+   <p class="lead tm-l">Tryme is the companion we are designing for NOVR CORE 1. It is designed to suggest, and to wait for your approval.</p>
+   <ol class="tm-steps">
+    <li><b>1</b><span>You ask.</span></li>
+    <li><b>2</b><span>Tryme suggests.</span></li>
+    <li><b>3</b><span>You decide.</span></li>
+   </ol>
+   <span class="tm-chip">Planned feature</span>
+   <p class="tm-cta"><a class="btn" href="#join-club">Join the Club for $1</a></p>
+  </div>
+  <div class="tm-stage">
+   <div class="tm-frame">
+    <video id="tm-v" src="tryme-welcome.mp4" poster="tryme-poster.jpg" muted loop playsinline preload="metadata" aria-label="Tryme welcome video"></video>
+    <button class="tm-ctrl" id="tm-pp" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" fill="currentColor" id="tm-ppi"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="tm-snd" id="tm-snd" type="button" aria-label="Play with sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Tap for sound</button>
+   </div>
+   <p class="tm-cap">AI-generated video. Design render. Product in development.</p>
+  </div>
+ </div>
+</div></section>
+<script>
+// Tryme welcome video: plays muted while on screen; "Tap for sound" restarts it from the start with sound.
+(function(){var v=document.getElementById('tm-v'),s=document.getElementById('tm-snd'),pp=document.getElementById('tm-pp'),pi=document.getElementById('tm-ppi');if(!v)return;
+var P='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',PL='<path d="M8 5v14l11-7z"/>',user=false;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+function sync(){pi.innerHTML=v.paused?PL:P;pp.setAttribute('aria-label',v.paused?'Play video':'Pause video');}
+s.onclick=function(){user=false;v.muted=false;v.currentTime=0;play();s.classList.add('off');};
+pp.onclick=function(){if(v.paused){user=false;play();}else{user=true;v.pause();}};
+v.addEventListener('play',sync);v.addEventListener('pause',sync);
+if('IntersectionObserver' in window){new IntersectionObserver(function(x){if(x[0].isIntersecting){if(!user&&!rm&&v.paused)play();}else if(!v.paused){v.pause();}},{threshold:.4}).observe(v);}
+})();
+addEventListener('load',function(){if(location.hash==='#tryme'){var c=document.getElementById('tryme');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});},150);}});
+</script>
 <section id="about"><div class="wrap reveal">
   <div class="eyebrow">The next interface</div>
   <h2>Intelligence you wear,<br>not one more screen.</h2>
