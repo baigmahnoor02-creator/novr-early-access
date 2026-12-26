@@ -53,8 +53,8 @@ nav.scrolled{background:rgba(10,10,11,.82);backdrop-filter:blur(12px);border-bot
 .hero .wm{font-size:13px;letter-spacing:.5em;color:#E9DFC6;margin:16px 0 34px}
 h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(42px,9vw,74px);line-height:1.03;letter-spacing:-.01em}
 .hero p.sub{color:var(--muted);font-size:clamp(15px,3.3vw,18px);max-width:520px;margin:22px auto 0}
-.eform{display:flex;gap:10px;max-width:440px;margin:34px auto 0;flex-wrap:wrap;justify-content:center}
-.eform input{flex:1 1 220px;min-width:0;padding:15px 18px;font-family:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+.eform{display:flex;gap:12px;max-width:600px;width:100%;margin:36px auto 0;flex-wrap:wrap;justify-content:center}
+.eform input{flex:1 1 260px;min-width:0;padding:20px 22px;font-family:inherit;font-size:18px;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s}
 .eform input::placeholder{color:var(--dim)}
 .eform input:focus-visible{border-color:var(--g2);box-shadow:0 0 0 3px rgba(212,175,87,.15)}
 .emsg{font-size:13px;margin-top:12px;color:var(--muted);min-height:18px}
@@ -129,8 +129,8 @@ p.date a:hover{color:var(--g1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 .eg{margin-top:.6rem;font-style:italic;color:var(--g2);font-size:.9rem;opacity:.92;letter-spacing:.01em}
-.sticky-cta{display:none}.sticky-cta.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
-@media(max-width:640px){.sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;text-align:center;padding:14px 20px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#0A0A0B;font-weight:700;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.55)}}
+.eform .btn{flex:0 1 auto;padding:20px 38px;font-size:18px;font-weight:700;border-radius:12px;box-shadow:0 10px 30px rgba(212,175,87,.25)}@media(max-width:640px){.eform .btn{flex:1 1 100%}}.sticky-cta{display:block;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;text-align:center;padding:16px 44px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#0A0A0B;font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}.sticky-cta.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}@media(max-width:640px){.sticky-cta.hide{transform:translateY(20px)}}
+@media(max-width:640px){.sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;transform:none;z-index:60;text-align:center;padding:19px 20px;font-size:18px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#0A0A0B;font-weight:700;text-decoration:none;letter-spacing:.02em;box-shadow:0 10px 30px rgba(0,0,0,.55)}}
 
 .lgl{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,5,6,.82);backdrop-filter:blur(6px)}
 .lgl.open{display:flex}
@@ -671,7 +671,7 @@ const CONTACT_ACCESS_KEY="e7621033-8135-4cd2-9973-5e46b31cc13e"; // Web3Forms - 
 </script>
 <a href="#early" class="sticky-cta">Join the list</a>
 <script>(function(){var s=document.querySelector('.sticky-cta'),e=document.getElementById('early');if(!s||!e||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(x){s.classList.toggle('hide',x[0].isIntersecting);},{threshold:0}).observe(e);})();</script>
+var v=new Map(),hd=document.querySelector('header.hero');var io=new IntersectionObserver(function(x){x.forEach(function(k){v.set(k.target,k.isIntersecting);});var any=false;v.forEach(function(b){if(b)any=true;});s.classList.toggle('hide',any);},{threshold:0});io.observe(e);if(hd)io.observe(hd);})();</script>
 <div class="ck" id="ck" role="dialog" aria-label="Cookie notice">
   <p>We use the Meta Pixel to measure how our ads perform. It may set cookies in your browser. Is that OK? See our <a href="#privacy" data-legal="privacy">Privacy Policy</a>.</p>
   <div class="ck-row"><button type="button" class="ck-yes" id="ck-yes">Accept</button><button type="button" id="ck-no">Decline</button></div>
